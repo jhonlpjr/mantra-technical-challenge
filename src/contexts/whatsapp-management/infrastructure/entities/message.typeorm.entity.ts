@@ -7,7 +7,7 @@ import type { MessageStatus, MessageType } from '../../../../shared/types/common
 @Index(['tenantId', 'timestamp'])
 @Index(['tenantId', 'fromPhoneNumber'])
 @Index(['tenantId', 'toPhoneNumber'])
-@Index(['messageId'], { unique: true, where: 'message_id IS NOT NULL' })
+@Index(['messageId'], { unique: true, where: '"messageId" IS NOT NULL' })
 export class MessageTypeOrmEntity extends BaseTenantEntity {
   @Column({ type: 'varchar', length: 100, nullable: true })
   messageId?: string; // WhatsApp message ID (null for queued messages)

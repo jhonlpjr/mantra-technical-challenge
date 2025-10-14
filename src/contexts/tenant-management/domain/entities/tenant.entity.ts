@@ -1,5 +1,5 @@
-import { BaseTenantEntity } from '../../../shared/entities/base-tenant.entity';
-import { TenantStatus } from '../../../shared/types/common.types';
+import { BaseTenantEntity } from '../../../../shared/entities/base-tenant.entity';
+import type { TenantStatus } from '../../../../shared/types/common.types';
 
 export class Tenant extends BaseTenantEntity {
   constructor(

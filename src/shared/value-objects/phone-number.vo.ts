@@ -1,5 +1,3 @@
-import { validate as isValidUUID } from 'uuid';
-
 export class PhoneNumber {
   private constructor(private readonly value: string) {}
 

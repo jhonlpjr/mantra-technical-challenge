@@ -11,7 +11,7 @@ export abstract class BaseTenantEntity {
   @ApiProperty({ description: 'Unique identifier', format: 'uuid' })
   id: string;
 
-  @Column({ type: 'uuid', name: 'tenant_id' })
+  @Column({ type: 'uuid', name: 'tenant_id', nullable: true })
   @ApiProperty({ description: 'Tenant identifier', format: 'uuid' })
   tenantId: string;
 

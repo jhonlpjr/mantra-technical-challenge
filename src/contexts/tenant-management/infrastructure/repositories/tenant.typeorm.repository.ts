@@ -29,8 +29,17 @@ export class TenantTypeOrmRepository implements TenantRepository {
 
   async save(tenant: Tenant): Promise<Tenant> {
     const entity = this.toEntity(tenant);
-    const savedEntity = await this.repository.save(entity);
-    return this.toDomain(savedEntity);
+    
+    // If it's a new tenant (no id), create it first to get the id, then set tenantId
+    if (!(tenant as any).id) {
+      const savedEntity = await this.repository.save(entity);
+      savedEntity.tenantId = savedEntity.id; // For tenants, tenantId equals id
+      const finalEntity = await this.repository.save(savedEntity);
+      return this.toDomain(finalEntity);
+    } else {
+      const savedEntity = await this.repository.save(entity);
+      return this.toDomain(savedEntity);
+    }
   }
 
   async update(id: string, tenant: Partial<Tenant>): Promise<Tenant> {
