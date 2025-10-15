@@ -1,7 +1,7 @@
 import { Injectable, Inject } from '@nestjs/common';
-import type { WhatsAppAccountRepository } from '../../domain/repositories/whatsapp-account.repository';
+import type { WhatsAppAccountRepository } from '../ports/repositories/whatsapp-account.repository';
 import { WhatsAppAccount } from '../../domain/entities/whatsapp-account.entity';
-import { RegisterWhatsAppAccountDto } from '../dto/register-whatsapp-account.dto';
+import { RegisterWhatsAppAccountDto } from '../../presentation/api/dto/register-whatsapp-account.dto';
 import { WhatsAppAccountAlreadyExistsException } from '../../../../shared/exceptions/domain.exceptions';
 
 @Injectable()

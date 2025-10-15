@@ -44,32 +44,12 @@ async function bootstrap() {
   if (environment === 'development') {
     const config = new DocumentBuilder()
       .setTitle('WhatsApp Multi-Tenant API')
-      .setDescription(`
-        ## 📱 Multi-Tenant WhatsApp Business Platform
-
-        This API provides a comprehensive WhatsApp Business messaging platform with multi-tenant architecture.
-        
-        ### 🏗️ Architecture
-        - **Clean Architecture** with Hexagonal principles
-        - **Multi-tenant** row-level isolation
-        - **Domain-driven design** with bounded contexts
-        
-        ### 🔑 Key Features
-        - **Tenant Management**: Create and manage multiple tenants
-        - **WhatsApp Integration**: Register WhatsApp Business accounts per tenant
-        - **Message Management**: Send/receive messages with full history
-        - **Webhook Processing**: Real-time event processing from Meta
-        - **Analytics**: Comprehensive messaging statistics
-        
-        ### 🚀 Getting Started
-        1. Create a tenant using \`POST /tenants\`
-        2. Register a WhatsApp Business account for the tenant
-        3. Start sending messages and receiving webhooks
-        4. Monitor analytics and statistics
-        
-        ### 🔐 Authentication
-        Use the tenant ID in the URL path or \`X-Tenant-Id\` header for multi-tenant access.
-      `)
+      .setDescription(
+        'Comprehensive WhatsApp Business messaging platform with multi-tenant architecture. ' +
+        'Built with Clean Architecture principles and Domain-Driven Design. ' +
+        'Features include tenant management, WhatsApp account integration, message handling, webhook processing, and analytics. ' +
+        'Use tenant ID in URL path or X-Tenant-Id header for multi-tenant access.'
+      )
       .setVersion('1.0')
       .addBearerAuth()
       .addTag('Tenant Management', 'Manage tenant accounts and configurations')

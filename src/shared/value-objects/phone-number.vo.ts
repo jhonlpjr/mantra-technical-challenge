@@ -1,6 +1,23 @@
+/**
+ * PhoneNumber Value Object
+ * 
+ * Domain Driven Design Value Object that encapsulates phone number validation
+ * and formatting rules. Ensures data integrity and business rule enforcement
+ * across the entire application.
+ * 
+ * Key Characteristics:
+ * - Immutable: Cannot be changed after creation
+ * - Self-validating: Validates format during construction
+ * - E.164 compliant: International phone number standard
+ */
 export class PhoneNumber {
+  // Private constructor enforces creation through factory method
   private constructor(private readonly value: string) {}
 
+  /**
+   * Factory Method Pattern
+   * Creates a PhoneNumber instance with validation and normalization
+   */
   static create(phoneNumber: string): PhoneNumber {
     const normalized = this.normalize(phoneNumber);
     

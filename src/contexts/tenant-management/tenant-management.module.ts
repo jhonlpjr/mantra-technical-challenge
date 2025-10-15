@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { TenantController } from './infrastructure/controllers/tenant.controller';
-import { TenantTypeOrmEntity } from './infrastructure/entities/tenant.typeorm.entity';
-import { TenantTypeOrmRepository } from './infrastructure/repositories/tenant.typeorm.repository';
+import { TenantController } from './presentation/api/controllers/tenant.controller';
+import { TenantTypeOrmEntity } from './infrastructure/persistence/database/entities/tenant.typeorm.entity';
+import { TenantTypeOrmRepository } from './infrastructure/persistence/database/repositories/tenant.typeorm.repository';
 import { CreateTenantUseCase } from './application/use-cases/create-tenant.use-case';
 import { 
   GetTenantUseCase, 

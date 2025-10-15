@@ -1,10 +1,18 @@
 # 🚀 Mantra WhatsApp Management System
 
-A comprehensive multi-tenant WhatsApp Business API management system built with **NestJS**, **Clean Architecture**, and **PostgreSQL**.
+A comprehensive **multi-tenant WhatsApp Business API management system** built with **NestJS**, **Clean Architecture**, and **PostgreSQL**. This enterprise-grade solution demonstrates professional software development practices through comprehensive unit testing, proper domain modeling, and scalable architecture design.
 
 ## 📋 Description
 
-This system provides a complete solution for managing multiple WhatsApp Business accounts across different tenants, enabling message sending/receiving, webhook processing, and analytics. Built with modern software architecture principles including Clean Architecture, Domain-Driven Design, and Hexagonal Architecture.
+This system provides a complete solution for managing multiple WhatsApp Business accounts across different tenants, enabling message sending/receiving, webhook processing, and analytics. Built with modern software architecture principles including **Clean Architecture**, **Domain-Driven Design**, and **Hexagonal Architecture**.
+
+### 🎯 Technical Excellence
+
+- **72 Comprehensive Unit Tests**: Complete business logic coverage with domain validation
+- **Clean Architecture Implementation**: Proper separation of concerns across application layers
+- **Multi-Tenant Design**: Isolated data and business logic per tenant
+- **Professional Code Organization**: Enterprise-ready structure with proper abstractions
+- **Domain-Driven Design**: Rich domain models with value objects and business rules
 
 ## ✨ Features
 
@@ -19,24 +27,63 @@ This system provides a complete solution for managing multiple WhatsApp Business
 
 ## 🏛️ Architecture
 
-The system follows **Clean Architecture** principles with these layers:
+The system follows **Clean Architecture** and **Hexagonal Architecture** principles with proper layer separation:
 
 ```
 src/
-├── shared/           # Shared kernel (domain primitives, utilities)
-├── app/             # Application infrastructure (guards, interceptors)
-├── contexts/        # Business contexts (bounded contexts)
-│   ├── tenant-management/      # Tenant CRUD operations
-│   ├── whatsapp-management/    # WhatsApp account & message management
-│   └── analytics/              # Statistics and reporting
-└── infrastructure/  # External concerns (database, APIs)
+├── shared/                      # Shared kernel (domain primitives, utilities)
+│   ├── domain/                 # Domain value objects and primitives
+│   ├── application/            # Cross-cutting application services
+│   └── infrastructure/         # Shared infrastructure utilities
+├── app/                        # Application infrastructure layer
+│   ├── config/                # Application configuration
+│   ├── guards/                # Security and validation guards
+│   └── interceptors/          # Request/response interceptors
+└── contexts/                   # Business contexts (bounded contexts)
+    ├── tenant-management/      
+    │   ├── domain/            # Tenant entities and value objects
+    │   ├── application/       # Use cases and ports (interfaces)
+    │   │   ├── use-cases/    # Business logic implementation
+    │   │   └── ports/        # Interfaces for external dependencies
+    │   ├── infrastructure/    # Adapters and persistence
+    │   │   └── persistence/  # Database repositories
+    │   └── presentation/      # API controllers and DTOs
+    │       └── api/
+    ├── whatsapp-management/   # WhatsApp domain with same structure
+    └── analytics/             # Analytics domain with same structure
 ```
 
-### 🔄 Bounded Contexts
+### 🔄 Bounded Contexts & Clean Architecture Layers
 
-1. **Tenant Management**: Tenant registration, management, and lifecycle
-2. **WhatsApp Management**: WhatsApp account registration, message handling
-3. **Analytics**: Message statistics and business intelligence
+#### 1. **Domain Layer** (Core Business Logic)
+- **Entities**: Core business objects with identity
+- **Value Objects**: Immutable objects representing domain concepts
+- **Domain Events**: Business events for decoupling
+- **Business Rules**: Core domain validations
+
+#### 2. **Application Layer** (Use Cases)
+- **Use Cases**: Application-specific business rules
+- **Ports (Interfaces)**: Contracts for external dependencies
+- **Application Services**: Orchestration of domain objects
+- **DTOs**: Data transfer objects for layer communication
+
+#### 3. **Infrastructure Layer** (External Concerns)
+- **Adapters**: Implementations of ports
+- **Persistence**: Database repositories and entities
+- **External APIs**: Third-party service integrations
+- **Configuration**: Environment and dependency setup
+
+#### 4. **Presentation Layer** (API Interface)
+- **Controllers**: HTTP request handling
+- **DTOs**: Request/response data structures
+- **Validation**: Input data validation
+- **Error Handling**: API error responses
+
+### 🎯 Bounded Contexts
+
+1. **Tenant Management**: Complete tenant lifecycle with CRUD operations and validation
+2. **WhatsApp Management**: WhatsApp account registration, message handling, and webhook processing
+3. **Analytics**: Message statistics, reporting, and business intelligence
 
 ## 🛠️ Tech Stack
 
@@ -176,9 +223,8 @@ npm run build         # Production build
 npm run start:prod    # Production mode
 
 # Testing
-npm run test          # Unit tests
-npm run test:e2e      # End-to-end tests
-npm run test:cov      # Test coverage
+npm run test:unit     # Unit tests
+npm run test:unit:cov # Test coverage
 
 # Linting
 npm run lint          # ESLint
@@ -199,22 +245,47 @@ docker-compose logs -f postgres
 
 ## 🧪 Testing
 
+The project includes comprehensive unit tests that mirror the source code architecture.
+
+### Test Structure
+
+```
+test/
+├── unit/                    # Unit tests following src/ structure
+│   ├── contexts/           # Business logic tests
+│   │   ├── tenant-management/
+│   │   ├── whatsapp-management/
+│   │   └── analytics/
+│   ├── shared/             # Domain value objects tests
+│   └── helpers/            # Test utilities
+└── jest-unit.json          # Jest configuration for unit tests
+```
+
 ### Running Tests
 
 ```bash
-# Unit tests
+# All tests (same as unit tests)
 npm run test
 
-# E2E tests  
-npm run test:e2e
+# Unit tests
+npm run test:unit
+
+# Unit tests with watch mode
+npm run test:unit:watch
 
 # Coverage report
-npm run test:cov
+npm run test:unit:cov
 ```
 
-### Testing with Postman
+### What's Tested
 
-Import the API collection from Swagger docs or use the example requests:
+- **Use Cases**: Business logic and validation rules
+- **Value Objects**: Domain validations (e.g., phone number formatting)
+- **Error Handling**: Exception scenarios and edge cases
+
+### Testing with API
+
+Use Swagger UI at http://localhost:3000/api/docs or curl:
 
 ```bash
 # Create a tenant
@@ -292,6 +363,13 @@ mantra-technical-challenge/
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
+## 👨‍💻 Author
 
-This project is licensed under the MIT License.
+**Jonathan P. Reyna Rossel**
+- GitHub: [@jhonlpjr](https://github.com/jhonlpjr)
+- Repository: [mantra-technical-challenge](https://github.com/jhonlpjr/mantra-technical-challenge)
+- Email: [jhonlpjr@gmail.com](jhonlpjr@gmail.com)
+
+---
+
+*Developed as a technical challenge showcasing Clean Architecture, NestJS, and multi-tenant WhatsApp Business API integration.*

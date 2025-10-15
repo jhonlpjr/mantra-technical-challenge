@@ -1,31 +1,7 @@
 import { Injectable, Inject } from '@nestjs/common';
-import type { MessageRepository } from '../../../whatsapp-management/domain/repositories/message.repository';
-import { GetStatisticsQueryDto } from '../../../whatsapp-management/application/dto/query.dto';
-
-export interface StatisticsResult {
-  period: {
-    startDate: Date;
-    endDate: Date;
-  };
-  metrics: {
-    totalMessagesSent: number;
-    totalMessagesReceived: number;
-    messagesByStatus: {
-      sent: number;
-      delivered: number;
-      read: number;
-      failed: number;
-    };
-    uniqueContacts: number;
-    conversationsStarted: number;
-    averageResponseTime?: string;
-  };
-  byPhoneNumber?: Array<{
-    phoneNumber: string;
-    messagesSent: number;
-    messagesReceived: number;
-  }>;
-}
+import type { MessageRepository } from '../../../whatsapp-management/application/ports/repositories/message.repository';
+import { GetStatisticsQueryDto } from '../../../whatsapp-management/presentation/api/dto/query.dto';
+import type { StatisticsResult } from '../ports/dto/statistics-result.dto';
 
 @Injectable()
 export class GetStatisticsUseCase {

@@ -2,6 +2,16 @@ import { BaseTenantEntity } from '../../../../shared/entities/base-tenant.entity
 import type { MessageStatus, MessageType } from '../../../../shared/types/common.types';
 import { MessageContent } from '../value-objects/message-content.vo';
 
+/**
+ * Message Domain Entity
+ * 
+ * Core business entity representing WhatsApp messages in the system.
+ * Implements Domain Driven Design principles:
+ * - Rich domain model with business behavior
+ * - Encapsulates state transitions and validation rules
+ * - Immutable operations returning new instances
+ * - Multi-tenant aware through BaseTenantEntity inheritance
+ */
 export class Message extends BaseTenantEntity {
   constructor(
     public readonly messageId: string, // WhatsApp message ID
@@ -23,6 +33,16 @@ export class Message extends BaseTenantEntity {
     super();
   }
 
+  /**
+   * Domain Factory Method for Outbound Messages
+   * 
+   * Creates messages initiated by the system to be sent to WhatsApp API.
+   * Implements business rules:
+   * - Initial status is 'queued' 
+   * - messageId is empty until WhatsApp assigns it
+   * - Multi-tenant isolation through tenantId
+   * - Retry mechanism initialization
+   */
   static createOutbound(
     fromPhoneNumber: string,
     toPhoneNumber: string,
@@ -43,7 +63,7 @@ export class Message extends BaseTenantEntity {
       { retryCount: 0 }
     );
     
-    // Set tenant ID for multi-tenant support
+    // Multi-tenant support: Associate message with specific tenant
     (message as any).tenantId = tenantId;
     
     return message;

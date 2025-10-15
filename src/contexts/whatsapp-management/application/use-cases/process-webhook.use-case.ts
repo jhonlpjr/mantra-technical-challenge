@@ -1,45 +1,9 @@
 import { Injectable, Inject } from '@nestjs/common';
-import type { WhatsAppAccountRepository } from '../../domain/repositories/whatsapp-account.repository';
-import type { MessageRepository } from '../../domain/repositories/message.repository';
+import type { WhatsAppAccountRepository } from '../ports/repositories/whatsapp-account.repository';
+import type { MessageRepository } from '../ports/repositories/message.repository';
+import type { WhatsAppWebhookEvent } from '../ports/dto/whatsapp-webhook-event.dto';
 import { Message } from '../../domain/entities/message.entity';
 import { MessageContent } from '../../domain/value-objects/message-content.vo';
-
-export interface WhatsAppWebhookEvent {
-  object: string;
-  entry: Array<{
-    id: string;
-    changes: Array<{
-      value: {
-        messaging_product: string;
-        metadata: {
-          display_phone_number: string;
-          phone_number_id: string;
-        };
-        messages?: Array<{
-          from: string;
-          id: string;
-          timestamp: string;
-          type: string;
-          text?: { body: string };
-          template?: any;
-          [key: string]: any;
-        }>;
-        statuses?: Array<{
-          id: string;
-          status: 'sent' | 'delivered' | 'read' | 'failed';
-          timestamp: string;
-          recipient_id: string;
-          errors?: Array<{
-            code: number;
-            title: string;
-            message: string;
-          }>;
-        }>;
-      };
-      field: string;
-    }>;
-  }>;
-}
 
 @Injectable()
 export class ProcessWebhookUseCase {

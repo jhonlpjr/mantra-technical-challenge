@@ -1,7 +1,7 @@
 import { Injectable, Inject } from '@nestjs/common';
-import type { TenantRepository } from '../../domain/repositories/tenant.repository';
+import type { TenantRepository } from '../ports/repositories/tenant.repository';
 import { Tenant } from '../../domain/entities/tenant.entity';
-import { UpdateTenantDto } from '../dto/update-tenant.dto';
+import { UpdateTenantDto } from '../../presentation/api/dto/update-tenant.dto';
 import { TenantNotFoundException } from '../../../../shared/exceptions/domain.exceptions';
 
 @Injectable()

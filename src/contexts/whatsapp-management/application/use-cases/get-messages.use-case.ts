@@ -1,5 +1,5 @@
 import { Injectable, Inject } from '@nestjs/common';
-import type { MessageRepository } from '../../domain/repositories/message.repository';
+import type { MessageRepository } from '../ports/repositories/message.repository';
 import type { PaginationOptions, PaginationResult } from '../../../../shared/types/common.types';
 import { Message } from '../../domain/entities/message.entity';
 

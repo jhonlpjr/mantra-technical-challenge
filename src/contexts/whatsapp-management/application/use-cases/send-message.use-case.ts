@@ -1,27 +1,28 @@
 import { Injectable, Inject } from '@nestjs/common';
-import type { WhatsAppAccountRepository } from '../../domain/repositories/whatsapp-account.repository';
-import type { MessageRepository } from '../../domain/repositories/message.repository';
+import type { WhatsAppAccountRepository } from '../ports/repositories/whatsapp-account.repository';
+import type { MessageRepository } from '../ports/repositories/message.repository';
+import type { WhatsAppApiService } from '../ports/services/whatsapp-api.service';
 import { WhatsAppAccount } from '../../domain/entities/whatsapp-account.entity';
 import { Message } from '../../domain/entities/message.entity';
 import { MessageContent } from '../../domain/value-objects/message-content.vo';
-import { SendMessageDto } from '../dto/send-message.dto';
+import { SendMessageDto } from '../../presentation/api/dto/send-message.dto';
 import { 
   TenantNotFoundException,
   InvalidPhoneNumberException 
 } from '../../../../shared/exceptions/domain.exceptions';
 
-export interface WhatsAppApiService {
-  sendMessage(
-    phoneNumberId: string,
-    accessToken: string,
-    to: string,
-    messageContent: MessageContent
-  ): Promise<{ messageId: string; status: string }>;
-}
-
+/**
+ * Send Message Use Case
+ * 
+ * Core business logic for sending WhatsApp messages following Clean Architecture principles.
+ * This use case orchestrates domain entities, validates business rules, and coordinates
+ * with external services through defined interfaces (ports).
+ */
 @Injectable()
 export class SendMessageUseCase {
   constructor(
+    // Dependency Injection using interface tokens (Hexagonal Architecture)
+    // This enables easy testing and implementation swapping
     @Inject('WhatsAppAccountRepository')
     private readonly whatsAppAccountRepository: WhatsAppAccountRepository,
     @Inject('MessageRepository')
@@ -36,13 +37,15 @@ export class SendMessageUseCase {
   ): Promise<Message> {
     const { from, to, type, content, template } = sendMessageDto;
 
-    // Find WhatsApp account for the tenant
+    // Business Rule Validation: Multi-tenant isolation
+    // Ensures WhatsApp account belongs to the requesting tenant
     const whatsAppAccount = await this.whatsAppAccountRepository.findByPhoneNumber(from);
     if (!whatsAppAccount || whatsAppAccount.tenantId !== tenantId) {
       throw new TenantNotFoundException(`WhatsApp account ${from} not found for tenant ${tenantId}`);
     }
 
-    // Check if account can send messages
+    // Domain Business Rule: Account status validation
+    // Uses domain entity method to encapsulate business logic
     if (!whatsAppAccount.canSendMessages()) {
       throw new Error(`WhatsApp account ${from} cannot send messages. Status: ${whatsAppAccount.status}`);
     }
@@ -68,7 +71,8 @@ export class SendMessageUseCase {
       throw new Error(`Unsupported message type: ${type}`);
     }
 
-    // Create message entity
+    // Domain Entity Creation: Factory method pattern
+    // Message entity encapsulates business rules and validation
     const message = Message.createOutbound(
       from,
       to,
@@ -77,7 +81,8 @@ export class SendMessageUseCase {
       tenantId
     );
 
-    // Save message as queued
+    // Persistence through Repository Pattern (Clean Architecture)
+    // Save message in "queued" state before external API call
     const savedMessage = await this.messageRepository.save(message);
 
     try {
