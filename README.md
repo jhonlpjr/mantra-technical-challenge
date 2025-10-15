@@ -1,98 +1,375 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🚀 Mantra WhatsApp Management System
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A comprehensive **multi-tenant WhatsApp Business API management system** built with **NestJS**, **Clean Architecture**, and **PostgreSQL**. This enterprise-grade solution demonstrates professional software development practices through comprehensive unit testing, proper domain modeling, and scalable architecture design.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 📋 Description
 
-## Description
+This system provides a complete solution for managing multiple WhatsApp Business accounts across different tenants, enabling message sending/receiving, webhook processing, and analytics. Built with modern software architecture principles including **Clean Architecture**, **Domain-Driven Design**, and **Hexagonal Architecture**.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+### 🎯 Technical Excellence
 
-## Project setup
+- **72 Comprehensive Unit Tests**: Complete business logic coverage with domain validation
+- **Clean Architecture Implementation**: Proper separation of concerns across application layers
+- **Multi-Tenant Design**: Isolated data and business logic per tenant
+- **Professional Code Organization**: Enterprise-ready structure with proper abstractions
+- **Domain-Driven Design**: Rich domain models with value objects and business rules
 
-```bash
-$ npm install
+## ✨ Features
+
+- **🏢 Multi-tenant Architecture**: Isolated data and resources per tenant
+- **📱 WhatsApp Business API Integration**: Send/receive messages via Meta's Cloud API
+- **🔄 Webhook Processing**: Real-time message status updates and incoming messages
+- **📊 Analytics & Statistics**: Message statistics and insights per tenant
+- **🏗️ Clean Architecture**: Modular, testable, and maintainable codebase
+- **🐳 Docker Support**: Complete containerization with PostgreSQL and Redis
+- **📚 API Documentation**: Swagger/OpenAPI integration
+- **🔒 Data Validation**: Strong input validation and error handling
+
+## 🏛️ Architecture
+
+The system follows **Clean Architecture** and **Hexagonal Architecture** principles with proper layer separation:
+
+```
+src/
+├── shared/                      # Shared kernel (domain primitives, utilities)
+│   ├── domain/                 # Domain value objects and primitives
+│   ├── application/            # Cross-cutting application services
+│   └── infrastructure/         # Shared infrastructure utilities
+├── app/                        # Application infrastructure layer
+│   ├── config/                # Application configuration
+│   ├── guards/                # Security and validation guards
+│   └── interceptors/          # Request/response interceptors
+└── contexts/                   # Business contexts (bounded contexts)
+    ├── tenant-management/      
+    │   ├── domain/            # Tenant entities and value objects
+    │   ├── application/       # Use cases and ports (interfaces)
+    │   │   ├── use-cases/    # Business logic implementation
+    │   │   └── ports/        # Interfaces for external dependencies
+    │   ├── infrastructure/    # Adapters and persistence
+    │   │   └── persistence/  # Database repositories
+    │   └── presentation/      # API controllers and DTOs
+    │       └── api/
+    ├── whatsapp-management/   # WhatsApp domain with same structure
+    └── analytics/             # Analytics domain with same structure
 ```
 
-## Compile and run the project
+### 🔄 Bounded Contexts & Clean Architecture Layers
 
+#### 1. **Domain Layer** (Core Business Logic)
+- **Entities**: Core business objects with identity
+- **Value Objects**: Immutable objects representing domain concepts
+- **Domain Events**: Business events for decoupling
+- **Business Rules**: Core domain validations
+
+#### 2. **Application Layer** (Use Cases)
+- **Use Cases**: Application-specific business rules
+- **Ports (Interfaces)**: Contracts for external dependencies
+- **Application Services**: Orchestration of domain objects
+- **DTOs**: Data transfer objects for layer communication
+
+#### 3. **Infrastructure Layer** (External Concerns)
+- **Adapters**: Implementations of ports
+- **Persistence**: Database repositories and entities
+- **External APIs**: Third-party service integrations
+- **Configuration**: Environment and dependency setup
+
+#### 4. **Presentation Layer** (API Interface)
+- **Controllers**: HTTP request handling
+- **DTOs**: Request/response data structures
+- **Validation**: Input data validation
+- **Error Handling**: API error responses
+
+### 🎯 Bounded Contexts
+
+1. **Tenant Management**: Complete tenant lifecycle with CRUD operations and validation
+2. **WhatsApp Management**: WhatsApp account registration, message handling, and webhook processing
+3. **Analytics**: Message statistics, reporting, and business intelligence
+
+## 🛠️ Tech Stack
+
+- **Framework**: NestJS 11.x with TypeScript
+- **Database**: PostgreSQL 15 with TypeORM
+- **Cache**: Redis 7 (for future enhancements)
+- **External API**: Meta WhatsApp Cloud API
+- **Documentation**: Swagger/OpenAPI
+- **Container**: Docker & Docker Compose
+- **Architecture**: Clean Architecture + Hexagonal Architecture
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- **Docker** and **Docker Compose** installed
+- **Node.js 18+** (for local development)
+- **WhatsApp Business API** credentials from Meta
+
+### 🐳 Running with Docker (Recommended)
+
+1. **Clone the repository**
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+git clone <repository-url>
+cd mantra-technical-challenge
 ```
 
-## Run tests
-
+2. **Start the application** 
 ```bash
-# unit tests
-$ npm run test
+# Windows
+./start.bat
 
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+# Linux/Mac
+./start.sh
 ```
 
-## Deployment
+That's it! The script will:
+- Create `.env` file from template
+- Start PostgreSQL, Redis, and the application
+- Initialize the database with sample data
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+### 🌐 Access URLs
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+- **API**: http://localhost:3000
+- **Swagger Docs**: http://localhost:3000/api/docs
+- **pgAdmin**: http://localhost:8080
+  - Email: `admin@mantra.com`
+  - Password: `admin123`
+
+### 🛑 Stopping the Application
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# Windows
+./stop.bat
+
+# Linux/Mac  
+./stop.sh
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## ⚙️ Configuration
 
-## Resources
+### WhatsApp API Setup
 
-Check out a few resources that may come in handy when working with NestJS:
+1. Get credentials from [Meta Business Manager](https://business.facebook.com/)
+2. Update `.env` file:
+```env
+WHATSAPP_ACCESS_TOKEN=your_actual_access_token
+WHATSAPP_PHONE_NUMBER_ID=your_phone_number_id
+WHATSAPP_BUSINESS_ACCOUNT_ID=your_business_account_id
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Environment Variables
 
-## Support
+Copy `.env.example` to `.env` and update:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```env
+# Database
+DATABASE_HOST=postgres
+DATABASE_PORT=5432
+DATABASE_USERNAME=postgres
+DATABASE_PASSWORD=mantra_password
+DATABASE_NAME=mantra_whatsapp
 
-## Stay in touch
+# WhatsApp API
+WHATSAPP_ACCESS_TOKEN=your_access_token_here
+WHATSAPP_PHONE_NUMBER_ID=your_phone_number_id
+WHATSAPP_BUSINESS_ACCOUNT_ID=your_business_account_id
+WHATSAPP_WEBHOOK_VERIFY_TOKEN=mantra_webhook_secret_123
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## 📚 API Documentation
 
-## License
+Once running, visit http://localhost:3000/api/docs for complete API documentation.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Key Endpoints
+
+#### Tenants
+- `POST /api/v1/tenants` - Create tenant
+- `GET /api/v1/tenants` - List tenants  
+- `GET /api/v1/tenants/:id` - Get tenant
+- `PUT /api/v1/tenants/:id` - Update tenant
+- `DELETE /api/v1/tenants/:id` - Delete tenant
+
+#### WhatsApp Accounts
+- `POST /api/v1/whatsapp/accounts` - Register WhatsApp account
+- `GET /api/v1/whatsapp/accounts` - List accounts
+- `POST /api/v1/whatsapp/accounts/:id/messages` - Send message
+- `GET /api/v1/whatsapp/accounts/:id/messages` - Get messages
+
+#### Analytics
+- `GET /api/v1/analytics/statistics` - Get messaging statistics
+
+## 🏗️ Development
+
+### Local Development Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Start PostgreSQL (via Docker)
+docker-compose up -d postgres redis
+
+# Run in development mode
+npm run start:dev
+```
+
+### Available Scripts
+
+```bash
+# Development
+npm run start:dev      # Hot reload development
+npm run start:debug    # Debug mode
+
+# Building
+npm run build         # Production build
+npm run start:prod    # Production mode
+
+# Testing
+npm run test:unit     # Unit tests
+npm run test:unit:cov # Test coverage
+
+# Linting
+npm run lint          # ESLint
+npm run format        # Prettier
+```
+
+### Database Operations
+
+```bash
+# Reset database
+docker-compose down -v
+docker-compose up -d postgres
+
+# View logs
+docker-compose logs -f app
+docker-compose logs -f postgres
+```
+
+## 🧪 Testing
+
+The project includes comprehensive unit tests that mirror the source code architecture.
+
+### Test Structure
+
+```
+test/
+├── unit/                    # Unit tests following src/ structure
+│   ├── contexts/           # Business logic tests
+│   │   ├── tenant-management/
+│   │   ├── whatsapp-management/
+│   │   └── analytics/
+│   ├── shared/             # Domain value objects tests
+│   └── helpers/            # Test utilities
+└── jest-unit.json          # Jest configuration for unit tests
+```
+
+### Running Tests
+
+```bash
+# All tests (same as unit tests)
+npm run test
+
+# Unit tests
+npm run test:unit
+
+# Unit tests with watch mode
+npm run test:unit:watch
+
+# Coverage report
+npm run test:unit:cov
+```
+
+### What's Tested
+
+- **Use Cases**: Business logic and validation rules
+- **Value Objects**: Domain validations (e.g., phone number formatting)
+- **Error Handling**: Exception scenarios and edge cases
+
+### Testing with API
+
+Use Swagger UI at http://localhost:3000/api/docs or curl:
+
+```bash
+# Create a tenant
+curl -X POST http://localhost:3000/api/v1/tenants \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Test Tenant", "email": "test@example.com", "phone": "+1234567890"}'
+```
+
+## 🔧 Troubleshooting
+
+### Common Issues
+
+1. **Docker not running**: Ensure Docker Desktop is started
+2. **Port conflicts**: Check if ports 3000, 5432, 6379, 8080 are available
+3. **Database connection**: Wait for PostgreSQL to be fully initialized
+4. **WhatsApp API errors**: Verify credentials in `.env` file
+
+### Useful Commands
+
+```bash
+# Check service status
+docker-compose ps
+
+# View application logs
+docker-compose logs -f app
+
+# Access database
+docker-compose exec postgres psql -U postgres -d mantra_whatsapp
+
+# Reset everything
+docker-compose down -v && docker-compose up --build -d
+```
+
+## 📁 Project Structure
+
+```
+mantra-technical-challenge/
+├── src/                      # Application source code
+│   ├── shared/              # Shared kernel
+│   │   ├── domain/         # Domain primitives
+│   │   ├── application/    # Application services
+│   │   └── infrastructure/ # Infrastructure utilities
+│   ├── app/                # Application layer
+│   │   ├── config/        # Configuration
+│   │   ├── guards/        # Security guards
+│   │   └── interceptors/  # Request/response interceptors
+│   ├── contexts/          # Bounded contexts
+│   │   ├── tenant-management/     # Tenant domain
+│   │   ├── whatsapp-management/   # WhatsApp domain
+│   │   └── analytics/            # Analytics domain
+│   └── main.ts            # Application entry point
+├── config/                # Environment configurations
+│   ├── .env.example      # Environment template
+│   └── .env.production   # Production configuration
+├── docker/               # Docker configurations
+│   ├── docker-compose.yml     # Production compose
+│   ├── docker-compose.dev.yml # Development compose
+│   ├── Dockerfile        # Production container
+│   └── Dockerfile.dev    # Development container
+├── scripts/              # Automation scripts
+│   ├── start.bat/.sh    # Full setup scripts
+│   └── stop.bat/.sh     # Cleanup scripts
+├── database/
+│   └── init/            # Database initialization scripts
+├── .env                 # Local development config
+├── start-dev.bat/.sh   # Quick dev start
+└── README.md           # Project documentation
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 👨‍💻 Author
+
+**Jonathan P. Reyna Rossel**
+- GitHub: [@jhonlpjr](https://github.com/jhonlpjr)
+- Repository: [mantra-technical-challenge](https://github.com/jhonlpjr/mantra-technical-challenge)
+- Email: [jhonlpjr@gmail.com](jhonlpjr@gmail.com)
+
+---
+
+*Developed as a technical challenge showcasing Clean Architecture, NestJS, and multi-tenant WhatsApp Business API integration.*

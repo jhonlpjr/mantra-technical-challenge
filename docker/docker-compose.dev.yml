@@ -1,0 +1,66 @@
+# Development docker-compose with hot reload and development tools
+version: '3.8'
+
+services:
+  # Development application with hot reload
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+      target: development
+    ports:
+      - "3000:3000"
+      - "9229:9229" # Debug port
+    env_file:
+      - ../.env
+    environment:
+      - DATABASE_HOST=postgres  # Override for Docker network
+      - REDIS_HOST=redis        # Override for Docker network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ..:/app:cached
+      - /app/node_modules
+    networks:
+      - mantra-network
+    command: npm run start:dev
+    
+  # PostgreSQL database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: mantra_whatsapp
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mantra_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    networks:
+      - mantra-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mantra_whatsapp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin for database management
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@mantra.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "8080:80"
+    depends_on:
+      - postgres
+    networks:
+      - mantra-network
+
+volumes:
+  postgres_dev_data:
+
+networks:
+  mantra-network:
+    driver: bridge
